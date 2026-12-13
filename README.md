@@ -2,7 +2,7 @@
 
 My personal website: [gavinpinto.ca](https://gavinpinto.ca)
 
-A one-page site with my work, school and skills, plus a light/dark mode toggle.
+A one-page site with my work, projects, school and skills, plus a light/dark mode toggle.
 
 ## Stack
 

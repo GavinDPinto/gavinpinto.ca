@@ -12,9 +12,11 @@ export const site = {
 
 export type Entry = {
   name: string;
-  role: string;
+  role?: string;
   date?: string;
   summary?: string;
+  href?: string;
+  tech?: string;
 };
 
 export const now: Entry[] = [
@@ -51,6 +53,23 @@ export const work: Entry[] = [
   },
 ];
 
+export const projects: Entry[] = [
+  {
+    name: "Homelab",
+    href: "https://github.com/GavinDPinto/homelab",
+    summary:
+      "A self-hosted home lab that monitors itself and emails me when something breaks. I built it to learn infrastructure and observability hands-on.",
+    tech: "Proxmox, Ansible, Prometheus, Grafana, Alertmanager, node_exporter, Docker Compose, Tailscale, Linux",
+  },
+  {
+    name: "app-operator",
+    href: "https://github.com/GavinDPinto/app-operator",
+    summary:
+      "A Kubernetes operator that deploys an application from a single App resource and keeps the cluster in line with it.",
+    tech: "Go, Kubernetes, kubebuilder, controller-runtime, CRDs, RBAC, kind",
+  },
+];
+
 export const school: Entry[] = [
   { name: "University of Waterloo", role: "Computer Science" },
 ];
@@ -59,20 +78,20 @@ export const skills: { label: string; items: string }[] = [
   {
     label: "Languages",
     items:
-      "Java, Python, C++, C, C#, JavaScript/TypeScript, Kotlin, Scala, SQL, HTML/CSS",
+      "Java, Python, Go, C++, C, C#, JavaScript/TypeScript, Kotlin, Scala, SQL, HTML/CSS",
   },
   {
     label: "Frameworks & tools",
     items:
-      "React.js, Next.js, Node.js, FastAPI, Spring Boot, .NET, Tailwind CSS, Ncurses, Figma",
-  },
-  {
-    label: "Databases & APIs",
-    items: "Microsoft SQL Server, MongoDB, RESTful APIs, Swagger UI, OpenRouter",
+      "React.js, Next.js, Node.js, FastAPI, Spring Boot, .NET, Tailwind CSS",
   },
   {
     label: "DevOps & cloud",
     items:
-      "Docker, Kubernetes, Terraform, GitHub Actions, Jenkins, SLURM, CI/CD",
+      "Docker, Docker Compose, Kubernetes, kubebuilder, Terraform, Ansible, Proxmox, Linux, Tailscale, GitHub Actions, SLURM, CI/CD",
+  },
+  {
+    label: "Observability",
+    items: "Prometheus, Grafana, Alertmanager",
   },
 ];

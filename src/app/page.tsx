@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import Logo from "./components/Logo";
 import ThemeToggle from "./components/ThemeToggle";
-import { site, now, work, school, skills, type Entry } from "./site";
+import { site, now, work, projects, school, skills, type Entry } from "./site";
 
 // Stagger index for the fade-up on load
 const step = (i: number) => ({ "--i": i }) as CSSProperties;
@@ -15,15 +15,31 @@ function EntryList({ entries }: { entries: Entry[] }) {
           className="border-t border-line py-4"
         >
           <div className="flex items-baseline justify-between gap-4">
-            <h3 className="font-medium text-fg">{entry.name}</h3>
+            <h3 className="font-medium text-fg">
+              {entry.href ? (
+                <a
+                  className="link"
+                  href={entry.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {entry.name}
+                </a>
+              ) : (
+                entry.name
+              )}
+            </h3>
             {entry.date && (
               <p className="shrink-0 font-mono text-[12.5px] text-muted">
                 {entry.date}
               </p>
             )}
           </div>
-          <p className="text-muted">{entry.role}</p>
+          {entry.role && <p className="text-muted">{entry.role}</p>}
           {entry.summary && <p className="mt-2">{entry.summary}</p>}
+          {entry.tech && (
+            <p className="mt-2 text-[13px] text-muted">{entry.tech}</p>
+          )}
         </li>
       ))}
     </ul>
@@ -127,11 +143,15 @@ export default function Home() {
             <EntryList entries={work} />
           </Section>
 
-          <Section title="School" index={4}>
+          <Section title="Projects" index={4}>
+            <EntryList entries={projects} />
+          </Section>
+
+          <Section title="School" index={5}>
             <EntryList entries={school} />
           </Section>
 
-          <Section title="Skills" index={5}>
+          <Section title="Skills" index={6}>
             <dl className="border-b border-line">
               {skills.map((group) => (
                 <div
@@ -145,7 +165,7 @@ export default function Home() {
             </dl>
           </Section>
 
-          <footer className="rise text-[13px] text-muted" style={step(6)}>
+          <footer className="rise text-[13px] text-muted" style={step(7)}>
             © 2026 Gavin Pinto
           </footer>
         </main>
